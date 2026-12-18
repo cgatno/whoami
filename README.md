@@ -30,20 +30,20 @@ secrets with gitleaks (`brew install pre-commit gitleaks`).
 
 ## Deploying
 
-Cloudflare Workers Builds deploys from GitHub. Pushing `main` deploys the
-site to `whoami.cgatno.workers.dev`. Pushing any other branch uploads a
-preview version instead, served at `<branch>-whoami.cgatno.workers.dev`.
-Until the domain moves over, every response carries `X-Robots-Tag: noindex`
-(set in `public/_headers`).
+Cloudflare Workers Builds deploys from GitHub with the `cf` CLI, configured
+in `cloudflare.config.ts`. Pushing `main` deploys the site to
+`whoami.cgatno.workers.dev`. Pushing any other branch deploys a Worker
+Preview at `<branch>-whoami.cgatno.workers.dev`. Until the domain moves
+over, every response carries `X-Robots-Tag: noindex` (set in
+`public/_headers`).
 
-Deploys use the `cf` CLI, configured in `cloudflare.config.ts`. The Workers
-Builds settings in the Cloudflare dashboard are:
+The Workers Builds settings in the Cloudflare dashboard are:
 
-| Setting         | Command                                                              |
-| :-------------- | :------------------------------------------------------------------- |
-| Build command   | `npx astro build`                                                    |
-| Deploy command  | `npx cf deploy --prebuilt`                                           |
-| Version command | `npx cf workers versions create --prebuilt --preview-alias "$WORKERS_CI_BRANCH"` |
+| Setting         | Command                    |
+| :-------------- | :------------------------- |
+| Build command   | `npx cf build`             |
+| Deploy command  | `npx cf deploy --prebuilt` |
+| Preview command | `npx cf previews deploy`   |
 
 To move christiangaetano.com over:
 

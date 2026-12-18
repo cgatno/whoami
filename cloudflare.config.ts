@@ -3,7 +3,7 @@ import { bindings, defineConfig } from "cf/config";
 export default defineConfig({
 	worker: {
 		name: "whoami",
-		compatibilityDate: "2026-09-18",
+		compatibilityDate: "2026-12-17",
 		compatibilityFlags: [
 			"global_fetch_strictly_public",
 		],
