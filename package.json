@@ -16,15 +16,15 @@
     "tides": "node scripts/tides.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.6",
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.7",
-    "wrangler": "^4.158.0"
+    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "wrangler": "^4.176.0"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
