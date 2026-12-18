@@ -17,7 +17,10 @@ export default defineConfig({
   // At cutover: change this to https://christiangaetano.com and set
   // `workersDev: false` in cloudflare.config.ts.
   site: "https://whoami.cgatno.workers.dev",
-  adapter: cloudflare(),
+  // The site is static, so it needs neither the KV binding for sessions nor
+  // the Images binding the adapter adds by default.
+  adapter: cloudflare({ imageService: "compile" }),
+  session: false,
   // All CSS is ~2 KB gzipped, so it's inlined to save a request (homepage:
   // 2.9 KB gz total). It isn't cached across pages. Revisit if the CSS grows.
   build: { inlineStylesheets: "always" },
