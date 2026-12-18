@@ -15,7 +15,7 @@ export default defineConfig({
   // workers.dev origin avoids that.
   //
   // At cutover: change this to https://christiangaetano.com and set
-  // `workers_dev: false` in wrangler.jsonc.
+  // `workersDev: false` in cloudflare.config.ts.
   site: "https://whoami.cgatno.workers.dev",
   adapter: cloudflare(),
   // All CSS is ~2 KB gzipped, so it's inlined to save a request (homepage:

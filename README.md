@@ -8,10 +8,11 @@ My personal site. It's built with Astro and runs on Cloudflare Workers.
 | :----------------- | :----------------------------------------------------------- |
 | `npm install`      | Install dependencies                                         |
 | `npm run dev`      | Start the dev server at `localhost:4321`                     |
-| `npm run build`    | Build the site to `./dist/`                                  |
+| `npm run build`    | Build the site to `.cloudflare/output/`                      |
 | `npm run preview`  | Serve the build locally                                      |
 | `npm run palettes` | Regenerate `src/styles/palette.css` from `scripts/palettes.mjs` |
 | `npm run favicon`  | Redraw the favicons from `scripts/favicon.mjs`                |
+| `npm run deploy`   | Build and deploy to production with `cf`                     |
 
 Change colors in `scripts/palettes.mjs`. The CSS file is generated.
 
@@ -35,9 +36,18 @@ preview version instead, served at `<branch>-whoami.cgatno.workers.dev`.
 Until the domain moves over, every response carries `X-Robots-Tag: noindex`
 (set in `public/_headers`).
 
+Deploys use the `cf` CLI, configured in `cloudflare.config.ts`. The Workers
+Builds settings in the Cloudflare dashboard are:
+
+| Setting         | Command                                                              |
+| :-------------- | :------------------------------------------------------------------- |
+| Build command   | `npx astro build`                                                    |
+| Deploy command  | `npx cf deploy --prebuilt`                                           |
+| Version command | `npx cf workers versions create --prebuilt --preview-alias "$WORKERS_CI_BRANCH"` |
+
 To move christiangaetano.com over:
 
 1. Set `site` in `astro.config.mjs` to `https://christiangaetano.com`.
-2. Set `workers_dev: false` in `wrangler.jsonc`.
+2. Set `workersDev: false` in `cloudflare.config.ts`.
 3. Remove the noindex rule from `public/_headers`.
 4. Point DNS at the Worker.

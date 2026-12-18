@@ -10,21 +10,23 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types",
+    "generate-types": "cf workers types",
     "palettes": "node scripts/palettes.mjs",
     "favicon": "node scripts/favicon.mjs",
-    "tides": "node scripts/tides.mjs"
+    "tides": "node scripts/tides.mjs",
+    "deploy": "cf deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2",
-    "wrangler": "^4.176.0"
+    "astro": "^7.5.2"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.1.0",
     "typescript": "^7.1.2"
   }
 }
